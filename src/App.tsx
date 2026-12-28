@@ -3,7 +3,7 @@ import Home from './pages/Home'
 
 function App() {
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen" style={{ background: 'var(--bg)' }} >
         <Navbar />
       <main>
         <Home />
