@@ -21,6 +21,7 @@ const experiences: Experience[] = [
     year: 'Nov 2025 – Present',
     title: 'Software Engineer',
     company: 'Shopify',
+    location: 'Toronto, Canada',
     team: 'Financial Services team',
     website: 'https://www.shopify.com',
     description: [
@@ -191,7 +192,6 @@ const extracurriculars: ActivityItem[] = [
 ]
 
 // Keep in sync with the duplicate list in About.tsx.
-// 33 countries (incl. AR Argentina and CL Chile), 17% of 195, 6/7 continents.
 const visitedCountries = [
   'MY', 'CA', 'US', 'ID', 'KE', 'TZ', 'SG', 'TH', 'AT', 'HR', 'CZ', 'DE', 'GR', 'HU', 'IE', 'IT', 'NL', 'BQ', 'PL', 'PT', 'SK', 'ES', 'GB', 'BS', 'BZ', 'CR', 'DO', 'MX', 'PA', 'PE', 'AR', 'CL', 'PF',
 ]
@@ -219,7 +219,7 @@ function SectionHead({ index, title, em, note }: { index: string; title: string;
 
 const Home = () => {
   const [selectedCategory, setSelectedCategory] = useState('all')
-  const [expandedExperiences, setExpandedExperiences] = useState<Set<number>>(new Set([0, 1]))
+  const [expandedExperiences, setExpandedExperiences] = useState<Set<number>>(new Set([0]))
   const [expandedActivities, setExpandedActivities] = useState<Set<string>>(new Set())
 
   useEffect(() => {
@@ -259,7 +259,7 @@ const Home = () => {
   const proof = [
     'Shopify', 'Financial Services', 'Pivotal Life Sciences', 'MoneyLion',
     'React', 'TypeScript', 'Python', 'AWS', 'Next.js', 'Apache Airflow',
-    "Queen's University", '33 countries',
+    "Queen's University", 'Toronto, Canada',
   ]
 
   return (
@@ -331,20 +331,19 @@ const Home = () => {
                 </p>
               </div>
               <p className="mono-label mt-6 text-center" style={{ color: 'var(--hero-label)' }}>
-                33 countries · 6 of 7 continents
+                Toronto, Canada
               </p>
             </div>
           </div>
 
           <dl
-            className="mt-16 grid grid-cols-2 border-t sm:mt-20 lg:grid-cols-4"
+            className="mt-16 grid grid-cols-2 border-t sm:mt-20 lg:grid-cols-3"
             style={{ borderColor: 'var(--hero-line)' }}
           >
             {[
               ['2+', 'Years experience'],
               ['150K+', 'Lines of code'],
               ['10+', 'Languages / frameworks'],
-              ['33', 'Countries visited'],
             ].map(([value, label]) => (
               <div key={label} className="flex flex-col py-6 pr-6">
                 <dt className="order-2 mt-1 block text-[13px]" style={{ color: 'var(--hero-muted)' }}>{label}</dt>
@@ -399,7 +398,7 @@ const Home = () => {
                 software solutions.
               </p>
               <p className="flex items-center gap-2 text-sm" style={{ color: 'var(--faint)' }}>
-                <MapPin size={14} /> San Francisco, CA
+                <MapPin size={14} /> Toronto, Canada
               </p>
             </div>
             <div className="reveal">
@@ -776,7 +775,7 @@ const Home = () => {
           <p className="text-sm" style={{ color: 'var(--faint)' }}>
             Matthew MacEachern · Software Engineer at Shopify
           </p>
-          <p className="mono-label">33 countries · 6/7 continents</p>
+          <p className="mono-label">Toronto, Canada</p>
         </div>
       </footer>
     </div>
