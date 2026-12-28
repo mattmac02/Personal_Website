@@ -118,14 +118,14 @@ const projects: Project[] = [
   {
     title: 'Trackaroo',
     description: 'A one stop shop for your job application journey built with React in TypeScript, Supabase, and Netlify.',
-    image: './assets/trackaroo_logo.jpeg',
+    image: '/assets/trackaroo-dashboard.svg',
     url: 'https://trackaroo.netlify.app/',
     technologies: ['React', 'TypeScript', 'Supabase', 'Netlify'],
   },
   {
     title: 'SalarySignal',
     description: 'A negotiation platform that simulates recruiter conversations, analyzes job offers, and generates personalized counteroffers through an interactive interface',
-    image: '/assets/salary_signal.jpeg',
+    image: '/assets/salarysignal-landing.svg',
     url: 'https://salarysignal.netlify.app/',
     technologies: ['React', 'TypeScript', 'OpenAI', 'Netlify'],
   },
