@@ -12,6 +12,19 @@ const WorldMap = ({ visitedCountries }: WorldMapProps) => {
   const rootRef = useRef<am5.Root | null>(null)
 
   useEffect(() => {
+    // Map palette follows the Amber Dusk tokens (see index.css).
+    const css = getComputedStyle(document.documentElement)
+    const token = (name: string, fallback: number) => {
+      const v = css.getPropertyValue(name).trim()
+      return /^#[0-9a-f]{6}$/i.test(v) ? parseInt(v.slice(1), 16) : fallback
+    }
+    const cUnvisited = token('--map-unvisited', 0x232b45)
+    const cStroke = token('--map-stroke', 0x39466e)
+    const cVisited = token('--map-visited', 0x6d84f2)
+    const cVisitedStroke = token('--map-visited-stroke', 0x8aa2ff)
+    const cHover = token('--map-hover', 0x39466e)
+    const cVisitedHover = token('--map-visited-hover', 0x9db1ff)
+    const cLegend = token('--map-legend', 0xa3a8b8)
     // Create root element
     const root = am5.Root.new('world-map-container')
     rootRef.current = root
@@ -35,8 +48,8 @@ const WorldMap = ({ visitedCountries }: WorldMapProps) => {
     const polygonSeries = chart.series.push(
       am5map.MapPolygonSeries.new(root, {
         geoJSON: am5geodata_worldLow,
-        fill: am5.color(0x374151), // Dark gray background for unvisited countries
-        stroke: am5.color(0x4b5563),
+        fill: am5.color(cUnvisited),
+        stroke: am5.color(cStroke),
         exclude: ['AQ'] // Exclude Antarctica
       })
     )
@@ -56,7 +69,7 @@ const WorldMap = ({ visitedCountries }: WorldMapProps) => {
     // Add hover effects for unvisited countries
     polygonSeries.mapPolygons.template.states.create('hover', {
       fillOpacity: 1,
-      fill: am5.color(0x4b5563) // Slightly lighter gray on hover
+      fill: am5.color(cHover)
     })
 
     // Create filtered geoJSON with only visited countries
@@ -71,8 +84,8 @@ const WorldMap = ({ visitedCountries }: WorldMapProps) => {
     const visitedSeries = chart.series.push(
       am5map.MapPolygonSeries.new(root, {
         geoJSON: visitedGeoJSON,
-        fill: am5.color(0x3b82f6), // Blue-500 from Tailwind
-        stroke: am5.color(0x60a5fa)
+        fill: am5.color(cVisited),
+        stroke: am5.color(cVisitedStroke)
       })
     )
 
@@ -91,7 +104,7 @@ const WorldMap = ({ visitedCountries }: WorldMapProps) => {
     // Add hover effects for visited countries
     visitedSeries.mapPolygons.template.states.create('hover', {
       fillOpacity: 1,
-      fill: am5.color(0x2563eb) // Blue-600 from Tailwind
+      fill: am5.color(cVisitedHover)
     })
 
     // Add legend
@@ -106,14 +119,15 @@ const WorldMap = ({ visitedCountries }: WorldMapProps) => {
       })
     )
 
+    legend.labels.template.setAll({ fill: am5.color(cLegend), fontSize: 12 })
     legend.data.setAll([
       {
         name: 'Visited Countries',
-        fill: am5.color(0x3b82f6) // Blue-500 from Tailwind
+        fill: am5.color(cVisited)
       },
       {
         name: 'Not Visited',
-        fill: am5.color(0x374151) // Dark gray
+        fill: am5.color(cUnvisited)
       }
     ])
 
@@ -127,7 +141,7 @@ const WorldMap = ({ visitedCountries }: WorldMapProps) => {
     <div className="w-full">
       <div
         id="world-map-container"
-        className="w-full h-64 sm:h-80 md:h-96 lg:h-[500px] rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl border border-gray-700"
+        className="w-full h-64 sm:h-80 md:h-96 lg:h-[500px] rounded-xl sm:rounded-2xl overflow-hidden "
       />
     </div>
   )

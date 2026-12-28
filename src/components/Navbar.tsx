@@ -1,112 +1,128 @@
-import { Menu, X } from 'lucide-react'
+import { Menu, X, Download } from 'lucide-react'
 import { useState, useEffect } from 'react'
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('hero')
+  const [scrolled, setScrolled] = useState(false)
 
   const menuItems = [
     { text: 'About', href: '#about' },
     { text: 'Projects', href: '#projects' },
+    { text: 'Games', href: '#games' },
     { text: 'Experience', href: '#experience' },
     { text: 'Contact', href: '#contact' },
   ]
 
-  // Handle smooth scrolling to sections
   const scrollToSection = (href: string) => {
-    const element = document.querySelector(href)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-    }
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
     setMobileOpen(false)
   }
 
-  // Update active section based on scroll position
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['hero', 'about', 'projects', 'experience', 'contact']
-      const scrollPosition = window.scrollY + 100
-
+      setScrolled(window.scrollY > 24)
+      const sections = ['hero', 'about', 'projects', 'games', 'experience', 'contact']
+      const pos = window.scrollY + 140
       for (let i = sections.length - 1; i >= 0; i--) {
-        const section = document.getElementById(sections[i])
-        if (section && section.offsetTop <= scrollPosition) {
+        const el = document.getElementById(sections[i])
+        if (el && el.offsetTop <= pos) {
           setActiveSection(sections[i])
           break
         }
       }
     }
-
-    window.addEventListener('scroll', handleScroll)
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const isActive = (href: string) => {
-    const section = href.replace('#', '')
-    return activeSection === section
-  }
+  const isActive = (href: string) => activeSection === href.replace('#', '')
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50">
-      <div className="container-max px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <div 
-            className="flex items-center cursor-pointer group"
+    <nav className="fixed inset-x-0 top-0 z-50">
+      <div
+        className="transition-colors duration-300"
+        style={{
+          background: scrolled ? 'var(--nav-bg)' : 'transparent',
+          backdropFilter: scrolled ? 'blur(14px)' : 'none',
+          borderBottom: scrolled ? '1px solid var(--line)' : '1px solid transparent',
+        }}
+      >
+        <div className="container-max flex h-16 items-center justify-between">
+          <button
             onClick={() => scrollToSection('#hero')}
+            className="flex items-baseline gap-2.5 text-left"
+            aria-label="Back to top"
           >
-            <h1 className="text-lg sm:text-xl font-bold gradient-text tracking-tight">
-              <span className="hidden sm:inline">Matthew MacEachern</span>
-              <span className="sm:hidden">M. MacEachern</span>
-            </h1>
+            <span className="text-[15px] font-semibold tracking-tight ink">
+              Matthew MacEachern
+            </span>
+            <span className="mono-label hidden sm:inline" style={{ color: 'var(--accent)' }}>
+              Shopify
+            </span>
+          </button>
+
+          <div className="hidden items-center gap-1 md:flex">
+            {menuItems.map((item) => (
+              <button
+                key={item.href}
+                onClick={() => scrollToSection(item.href)}
+                className="rounded-full px-3.5 py-1.5 text-sm transition-colors duration-200"
+                style={{
+                  color: isActive(item.href) ? 'var(--nav-active-text)' : 'var(--muted)',
+                  background: isActive(item.href) ? 'var(--nav-active-bg)' : 'transparent',
+                }}
+              >
+                {item.text}
+              </button>
+            ))}
+            <a
+              href="/assets/Matthew_Resume.pdf"
+              download="Matthew_Resume.pdf"
+              className="btn-ghost ml-3 !px-4 !py-1.5"
+            >
+              <Download size={14} />
+              Resume
+            </a>
           </div>
 
-          {/* Desktop Navigation - Giant Pill */}
-          <div className="hidden md:flex items-center absolute left-1/2 transform -translate-x-1/2">
-            <div className="bg-gray-900/50 backdrop-blur-md rounded-full p-1 border border-gray-700/50 shadow-xl">
-              {menuItems.map((item) => (
-                <button
-                  key={item.href}
-                  onClick={() => scrollToSection(item.href)}
-                  className={`px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 ease-out mx-1
-                    ${isActive(item.href) 
-                      ? 'bg-white/10 text-white shadow-lg' 
-                      : 'text-gray-300 hover:text-white hover:bg-white/5'
-                    }
-                    hover:scale-105 focus:outline-none focus:ring-2 focus:ring-white/20 focus:ring-offset-2 focus:ring-offset-black`}
-                >
-                  {item.text}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Mobile menu button */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden p-2 rounded-xl text-gray-300 hover:text-white hover:bg-white/5 
-                     transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-white/20"
+            className="rounded-full p-2 ink md:hidden"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
 
-        {/* Mobile Navigation */}
         {mobileOpen && (
-          <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 bg-black/95 backdrop-blur-md rounded-2xl mt-2 shadow-2xl border border-white/10">
+          <div className="container-max pb-4 md:hidden">
+            <div
+              className="space-y-1 rounded-2xl p-2"
+              style={{ background: 'var(--mobile-menu-bg)', border: '1px solid var(--line)' }}
+            >
               {menuItems.map((item) => (
                 <button
                   key={item.href}
                   onClick={() => scrollToSection(item.href)}
-                  className={`w-full text-left px-4 py-3 rounded-xl font-medium text-sm transition-all duration-200
-                    ${isActive(item.href)
-                      ? 'bg-white/10 text-white'
-                      : 'text-gray-300 hover:text-white hover:bg-white/5'
-                    }`}
+                  className="block w-full rounded-xl px-4 py-3 text-left text-sm font-medium"
+                  style={{
+                    color: isActive(item.href) ? 'var(--nav-active-text)' : 'var(--muted)',
+                    background: isActive(item.href) ? 'var(--nav-active-bg)' : 'transparent',
+                  }}
                 >
                   {item.text}
                 </button>
               ))}
+              <a
+                href="/assets/Matthew_Resume.pdf"
+                download="Matthew_Resume.pdf"
+                className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-medium ink"
+              >
+                <Download size={15} /> Download resume
+              </a>
             </div>
           </div>
         )}

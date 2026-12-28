@@ -80,7 +80,7 @@ const About = () => {
                     <span>Full-Stack Engineer</span>
                     <div className="flex items-center gap-1 text-gray-500">
                       <MapPin size={16} />
-                      <span className="text-sm">San Francisco, CA</span>
+                      <span className="text-sm">Toronto, Canada</span>
                     </div>
                   </div>
                 </div>
