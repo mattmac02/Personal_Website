@@ -65,14 +65,11 @@ export default function GamesFolder() {
             <span className="folder-stitch" />
             <span className="folder-plate">
               <span className="folder-plate-title">Games</span>
-              <span className="folder-plate-sub">03 playable · Browser</span>
+              <span className="folder-plate-sub">Browser games</span>
             </span>
           </span>
         </span>
         <span className="games-folder-copy">
-          <span className="mono-label" style={{ color: 'var(--accent)' }}>
-            {open ? 'Folder open' : 'Also in the folder'}
-          </span>
           <span className="games-folder-title">
             {open ? 'Pick one and ' : 'Three games, '}
             <span className="serif-em" style={{ color: 'var(--accent)' }}>
@@ -80,15 +77,11 @@ export default function GamesFolder() {
             </span>
           </span>
           <span className="games-folder-sub">
-            Browser games I have been building on the side. Open the folder and every
-            cover drops out with a playable link.
-          </span>
-          <span className="games-folder-hint mono-label">
-            {open ? 'Click to close' : 'Click to open'}
+            Three browser games built on the side.
           </span>
         </span>
         <span className="games-folder-chevron" aria-hidden="true">
-          <ChevronDown size={20} />
+          <ChevronDown size={18} />
         </span>
       </button>
 
@@ -101,9 +94,9 @@ export default function GamesFolder() {
                 className="games-card-item"
                 style={
                   {
-                    '--drop-delay': `${i * 70}ms`,
-                    '--close-delay': `${(gameLinks.length - 1 - i) * 30}ms`,
-                    '--drop-tilt': `${i % 2 === 0 ? -1.1 : 1.1}deg`,
+                    '--drop-delay': `${i * 45}ms`,
+                    '--close-delay': `${(gameLinks.length - 1 - i) * 20}ms`,
+                    '--drop-tilt': `${i % 2 === 0 ? -0.6 : 0.6}deg`,
                   } as React.CSSProperties
                 }
               >
@@ -118,18 +111,12 @@ export default function GamesFolder() {
                   <span className="games-card-media">
                     <img src={game.image} alt={game.alt} loading="lazy" />
                     <span className="games-card-shade" aria-hidden="true" />
-                    <span className="games-card-index mono-label">
-                      G{String(i + 1).padStart(2, '0')}
-                    </span>
                     <span className="chip games-card-tag">{game.tag}</span>
                   </span>
                   <span className="games-card-body">
                     <span className="games-card-title">{game.title}</span>
                     <span className="games-card-line">{game.line}</span>
                     <span className="games-card-foot">
-                      <span className="games-card-host mono-label">
-                        mattmac02.github.io
-                      </span>
                       <span className="games-play">
                         Play <ArrowUpRight size={15} aria-hidden="true" />
                       </span>

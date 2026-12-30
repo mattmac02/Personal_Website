@@ -495,12 +495,11 @@ const Home = () => {
           </div>
 
           {/* Games folder, nested under Projects */}
-          <div id="games" className="reveal mt-16 scroll-mt-28">
-            <div className="mb-7 flex items-baseline justify-between gap-6">
-              <h3 className="text-2xl font-semibold tracking-tight ink sm:text-3xl">
+          <div id="games" className="reveal mt-12 scroll-mt-28">
+            <div className="mb-5 flex items-baseline justify-between gap-6">
+              <h3 className="text-xl font-semibold tracking-tight ink sm:text-2xl">
                 Also: <span className="serif-em" style={{ color: 'var(--accent)' }}>the games folder</span>
               </h3>
-              <span className="mono-label hidden sm:inline">03 playable</span>
             </div>
             <GamesFolder />
           </div>
