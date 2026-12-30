@@ -26,7 +26,7 @@ const Navbar = () => {
       const pos = window.scrollY + 140
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i])
-        if (el && el.offsetTop <= pos) {
+        if (el && el.getBoundingClientRect().top + window.scrollY <= pos) {
           setActiveSection(sections[i])
           break
         }

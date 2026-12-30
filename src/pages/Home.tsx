@@ -493,6 +493,18 @@ const Home = () => {
               </a>
             ))}
           </div>
+
+          {/* Games folder, nested under Projects */}
+          <div id="games" className="reveal mt-16 scroll-mt-28">
+            <div className="mb-7 flex items-baseline justify-between gap-6">
+              <h3 className="text-2xl font-semibold tracking-tight ink sm:text-3xl">
+                Also: <span className="serif-em" style={{ color: 'var(--accent)' }}>the games folder</span>
+              </h3>
+              <span className="mono-label hidden sm:inline">03 playable</span>
+            </div>
+            <GamesFolder />
+          </div>
+
           <div className="reveal mt-14 flex flex-wrap items-center justify-between gap-5">
             <p className="text-lg" style={{ color: 'var(--muted)' }}>
               Have a project in mind?{' '}
@@ -507,21 +519,10 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ---------- Games folder ---------- */}
-      <section id="games" className="relative overflow-hidden py-24 sm:py-32">
-        <div className="contour pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
-        <div className="container-max relative">
-          <SectionHead index="03" title="Games" em="to play" note="Open the folder" />
-          <div className="reveal">
-            <GamesFolder />
-          </div>
-        </div>
-      </section>
-
       {/* ---------- Experience ---------- */}
       <section id="experience" className="py-24 sm:py-32" style={{ background: 'var(--surface)' }}>
         <div className="container-max">
-          <SectionHead index="04" title="Experience" em="so far" note="Professional journey" />
+          <SectionHead index="03" title="Experience" em="so far" note="Professional journey" />
           <div>
             {experiences.map((exp, i) => {
               const expanded = expandedExperiences.has(i)
