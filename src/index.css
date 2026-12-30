@@ -145,3 +145,103 @@
   .reveal { opacity: 1; transform: none; transition: none; }
   .polaroid { transition: none; }
 }
+
+/* Games folder: the one memorable interaction in the Games section. */
+.games-folder { max-width: 920px; margin: 0 auto; }
+.games-folder-toggle {
+  position: relative; display: grid; width: 100%; text-align: left;
+  grid-template-columns: 210px 1fr 44px; align-items: center; gap: 28px;
+  padding: 34px 36px 30px; border: 1px solid var(--line-strong); border-radius: 14px;
+  background: linear-gradient(160deg, var(--surface-2), var(--surface) 62%);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+  transition: border-color .25s ease, transform .25s ease;
+}
+.games-folder-toggle:hover { border-color: rgba(232,163,76,0.55); transform: translateY(-2px); }
+.folder-scene { position: relative; display: block; height: 138px; perspective: 700px; }
+.folder-back {
+  position: absolute; left: 8px; right: 8px; bottom: 12px; height: 96px;
+  border-radius: 4px 14px 10px 10px; background: #8a5a28;
+  box-shadow: inset 0 1px 0 rgba(255,230,190,0.35);
+}
+.folder-back::before {
+  content: ''; position: absolute; left: 0; top: -14px; width: 82px; height: 16px;
+  border-radius: 8px 14px 0 0; background: #8a5a28;
+}
+.folder-sheet {
+  position: absolute; bottom: 42px; width: 74px; height: 88px; border-radius: 5px;
+  background: var(--polaroid-bg); color: #6b4a22; display: flex; align-items: flex-start;
+  justify-content: center; padding-top: 10px; font-family: 'Geist Mono', monospace;
+  font-size: 11px; letter-spacing: 0.14em; box-shadow: 0 8px 18px rgba(0,0,0,0.28);
+  transition: transform .5s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.folder-sheet-1 { left: 18px; transform: rotate(-5deg) translateY(16px); }
+.folder-sheet-2 { left: 58px; transform: rotate(-2deg) translateY(10px); }
+.folder-sheet-3 { left: 98px; transform: rotate(2deg) translateY(10px); }
+.folder-sheet-4 { left: 132px; transform: rotate(6deg) translateY(16px); }
+.games-folder.is-open .folder-sheet-1 { transform: rotate(-13deg) translate(-14px, -16px); }
+.games-folder.is-open .folder-sheet-2 { transform: rotate(-5deg) translate(-4px, -26px); transition-delay: 45ms; }
+.games-folder.is-open .folder-sheet-3 { transform: rotate(4deg) translate(5px, -26px); transition-delay: 90ms; }
+.games-folder.is-open .folder-sheet-4 { transform: rotate(12deg) translate(15px, -16px); transition-delay: 135ms; }
+.folder-front {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 92px; border-radius: 8px 12px 12px 12px;
+  background: linear-gradient(165deg, #d99a4a, #b97a33 70%);
+  box-shadow: inset 0 1px 0 rgba(255,240,210,0.55), 0 -6px 18px rgba(0,0,0,0.22);
+  transform-origin: bottom center; transition: transform .5s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 14px 16px;
+}
+.games-folder.is-open .folder-front { transform: rotateX(16deg) translateY(5px); }
+.folder-front-label { font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.3em; color: #2c1a08; font-weight: 700; }
+.folder-front-count { font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: rgba(44,26,8,0.72); margin-top: 3px; }
+.games-folder-copy { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.games-folder-title { font-size: clamp(26px, 4vw, 38px); font-weight: 650; letter-spacing: -0.03em; line-height: 1.05; color: var(--text); }
+.games-folder-sub { color: var(--muted); line-height: 1.55; max-width: 42ch; }
+.games-folder-chevron {
+  width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center;
+  border: 1px solid var(--line-strong); color: var(--accent); background: var(--btn-ghost-bg);
+  transition: transform .45s cubic-bezier(0.34, 1.4, 0.64, 1), background .25s ease;
+}
+.games-folder.is-open .games-folder-chevron { transform: rotate(180deg); background: var(--nav-active-bg); }
+.games-folder-panel {
+  display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden;
+  transition: grid-template-rows .5s cubic-bezier(0.22, 1, 0.36, 1), opacity .35s ease, visibility 0s linear .5s;
+}
+.games-folder.is-open .games-folder-panel {
+  grid-template-rows: 1fr; opacity: 1; visibility: visible;
+  transition: grid-template-rows .55s cubic-bezier(0.22, 1, 0.36, 1), opacity .3s ease .05s, visibility 0s;
+}
+.games-folder-panel-inner { overflow: hidden; min-height: 0; }
+.games-link-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.games-link-item {
+  opacity: 0; transform: translateY(-26px) rotate(-0.7deg) scale(0.985);
+  transition: opacity .3s ease var(--close-delay), transform .38s cubic-bezier(0.22, 1, 0.36, 1) var(--close-delay);
+}
+.games-folder.is-open .games-link-item {
+  opacity: 1; transform: translateY(0) rotate(0) scale(1);
+  transition: opacity .32s ease var(--drop-delay), transform .52s cubic-bezier(0.34, 1.45, 0.64, 1) var(--drop-delay);
+}
+.games-link-row {
+  display: grid; grid-template-columns: 52px 1fr auto auto; align-items: center; gap: 18px;
+  padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+  transition: border-color .22s ease, background .22s ease, transform .22s ease;
+}
+.games-link-row:hover { border-color: rgba(232,163,76,0.55); background: var(--surface-2); transform: translateY(-2px); }
+.games-link-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.games-link-title { font-size: 19px; font-weight: 650; letter-spacing: -0.02em; color: var(--text); }
+.games-link-line { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.games-play {
+  display: inline-flex; align-items: center; gap: 5px; padding: 8px 14px; border-radius: 999px;
+  background: var(--btn-primary-bg); color: var(--btn-primary-text); font-size: 13px; font-weight: 650;
+  transition: background .2s ease, transform .2s ease;
+}
+.games-link-row:hover .games-play { background: var(--btn-primary-hover); transform: translateX(2px); }
+@media (max-width: 720px) {
+  .games-folder-toggle { grid-template-columns: 1fr 44px; gap: 18px; padding: 26px 22px 24px; }
+  .folder-scene { grid-column: 1 / -1; width: 220px; margin: 4px auto 0; }
+  .games-link-row { grid-template-columns: 40px 1fr auto; gap: 12px; padding: 16px; }
+  .games-link-tag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .games-folder-toggle, .folder-sheet, .folder-front, .games-folder-chevron,
+  .games-folder-panel, .games-link-item, .games-link-row, .games-play { transition: none !important; }
+  .games-link-item { transform: none; }
+}

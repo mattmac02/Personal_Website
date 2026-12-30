@@ -5,6 +5,7 @@ import {
 } from 'lucide-react'
 import WorldMap from '../components/WorldMap'
 import GradientMesh from '../components/GradientMesh'
+import GamesFolder from '../components/GamesFolder'
 
 interface Experience {
   year: string
@@ -129,17 +130,6 @@ const projects: Project[] = [
     url: 'https://salarysignal.netlify.app/',
     technologies: ['React', 'TypeScript', 'OpenAI', 'Netlify'],
   },
-]
-
-interface Game {
-  title: string
-  line: string
-  tag: string
-}
-
-const games: Game[] = [
-  { title: 'Melt Antarctica', line: 'First-person incremental. Melt the ice, sell meltwater, uncover what sleeps below.', tag: 'First-person · Incremental' },
-  { title: 'Rainworks', line: 'Calm rainwater collection factory on a terraced Pacific Northwest hillside.', tag: 'Factory · Calm' },
 ]
 
 interface ActivityItem {
@@ -517,38 +507,14 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ---------- Games (placeholder, no links yet) ---------- */}
+      {/* ---------- Games folder ---------- */}
       <section id="games" className="relative overflow-hidden py-24 sm:py-32">
         <div className="contour pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="container-max relative">
-          <SectionHead index="03" title="Games" em="in progress" note="Placeholder · links coming soon" />
-          <div className="grid gap-5 md:grid-cols-2">
-            {games.map((game, i) => (
-              <article
-                key={game.title}
-                className="game-card reveal flex min-h-[260px] flex-col p-7 sm:p-8"
-                aria-label={`${game.title}, link coming soon`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="mono-label" style={{ color: 'var(--accent)' }}>
-                    G{String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span className="chip" style={{ color: 'var(--faint)' }}>Coming soon</span>
-                </div>
-                <h3 className="mt-8 text-2xl font-semibold tracking-tight ink">{game.title}</h3>
-                <p className="mt-2.5 flex-1 leading-relaxed" style={{ color: 'var(--muted)' }}>
-                  {game.line}
-                </p>
-                <p className="mono-label mt-6 border-t pt-4" style={{ borderColor: 'var(--line)' }}>
-                  {game.tag}
-                </p>
-              </article>
-            ))}
+          <SectionHead index="03" title="Games" em="to play" note="Open the folder" />
+          <div className="reveal">
+            <GamesFolder />
           </div>
-          <p className="reveal mt-8 text-sm" style={{ color: 'var(--faint)' }}>
-            Playable links are on the way. For now, this is a placeholder shelf for the games
-            I'm building.
-          </p>
         </div>
       </section>
 
